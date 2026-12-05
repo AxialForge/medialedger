@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaLedger: a ledger for your Plex media share</title>
+<meta name="description" content="MediaLedger is a free, open-source Windows app (and Raspberry Pi web server) that knows every TV episode, anime episode and movie file on your NAS, what each one is made of, and what changed since last time.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=3.11.1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">MediaLedger</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#screens" class="opt">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/medialedger">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="MediaLedger app icon">
+      <h1>Know exactly what is on your media share.</h1>
+      <p class="lede">Plex is great at playing a library and poor at answering questions about it. MediaLedger reads every file on the NAS with ffprobe, keeps the results in a local database and diffs every scan against the last, so you can see missing episodes, duplicates, quality problems and what changed this week.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/medialedger/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · Windows 10/11 · or a Raspberry Pi web server · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="shot" src="images/dashboard.png" alt="MediaLedger dashboard">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>Answers Plex can't give you</h2>
+    <div class="feature">
+  <div class="text">
+    <h3>Missing episodes, by series and season</h3>
+    <p>Expected episode counts come from TVmaze (TV) and AniList (anime), free and keyless, fetched in the background. MediaLedger shows exactly which episodes you lack, and a <em>Match…</em> dialog fixes a wrong match or takes counts by hand.</p>
+  </div>
+  <img class="shot" src="images/missing.png" alt="Missing episodes view" loading="lazy">
+</div>
+<div class="feature flip">
+  <div class="text">
+    <h3>Duplicates, reviewed and swept aside</h3>
+    <p>Every episode that exists as several files is shown side by side with the best-quality copy flagged. Pick one to keep, or let <em>Keep the best copy everywhere</em> decide. <em>Move the discards aside</em> moves the losers into a <code>_duplicates</code> folder as an undoable batch. Nothing is ever deleted.</p>
+  </div>
+  <img class="shot" src="images/duplicates.png" alt="Duplicate review" loading="lazy">
+</div>
+<div class="feature">
+  <div class="text">
+    <h3>Movie names built from facts</h3>
+    <p>The naming engine builds <code>Title (Year) - Source Resolution HDR Codec</code> names from the parsed title and <em>probed</em> facts only. Anything unproven gets a placeholder, anything unsafe is blocked, and every batch is a dry run unless you switch it live. Each rename is verified, journaled and can be undone.</p>
+  </div>
+  <img class="shot" src="images/movienames.png" alt="Movie naming engine" loading="lazy">
+</div>
+<div class="feature flip">
+  <div class="text">
+    <h3>One title, every version</h3>
+    <p>Files are grouped by title and year, so a 1080p and a 4K copy of the same film show up as one title with two versions: resolution, codec, HDR, audio and subtitles side by side.</p>
+  </div>
+  <img class="shot" src="images/movie-versions.png" alt="Movie versions" loading="lazy">
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="more">
+  <div class="in">
+    <span class="tag">Everything else</span>
+    <h2>What else it does</h2>
+    <div class="grid g3">
+<div class="card"><h3>Five library types</h3><p>TV, Anime and Movies with rules for Plex-style folders and the messy real-world variants, Web videos for yt-dlp downloads by channel, and Adult roots hidden until a sidebar switch is on.</p></div>
+<div class="card"><h3>Per-file detail</h3><p>Runtime, resolution, fps, codec and profile, bit depth, HDR and Dolby Vision, bitrate, audio and subtitle tracks with languages, and sidecar subtitles.</p></div>
+<div class="card"><h3>Quality report</h3><p>Series that mix resolutions, files with low bitrate for their resolution, no audio, undefined audio language or a suspiciously short runtime.</p></div>
+<div class="card"><h3>Subtitle audit</h3><p>Files with no subtitles in the languages you want, by title, with a link to OpenSubtitles.</p></div>
+<div class="card"><h3>Fixes that stick</h3><p>A <em>Fix…</em> button corrects series, season, episode, title, year or edition. Fixes are re-applied on every scan.</p></div>
+<div class="card"><h3>Change log</h3><p>Every scan records added, removed, modified and returned files, with a 30-day activity chart.</p></div>
+<div class="card"><h3>Ratings and collections</h3><p>Online averages from TVmaze and AniList beside your own stars and notes. Collections are read from Plex and suggested from Wikidata.</p></div>
+<div class="card"><h3>Discs on your shelf</h3><p>Scan barcodes with a USB scanner; unknown ones are looked up online and filled in for you to confirm.</p></div>
+<div class="card"><h3>CSV export</h3><p>Nine files per export into a timestamped folder plus a <code>latest</code> copy, so a spreadsheet always points at the same names.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>What a scan does</h2>
+    <p class="lede">A 24,000-file library rescans in seconds when nothing changed.</p>
+    <ol class="steps">
+  <li><strong>List.</strong> Each library folder is walked, split across worker threads.</li>
+  <li><strong>Compare.</strong> Every video is checked against the database. New files are added, changed ones marked <em>modified</em>, vanished ones marked <em>missing</em>. A NAS that is offline is skipped, so an outage never empties the library.</li>
+  <li><strong>Apply your fixes.</strong> Saved manual corrections are merged over the parser's guess.</li>
+  <li><strong>Probe.</strong> New and changed files go through ffprobe, several at a time. Unchanged files are not re-read.</li>
+  <li><strong>Log and export.</strong> The change log is written and, if enabled, the CSVs.</li>
+  <li><strong>Look up episode counts.</strong> New series are matched on TVmaze or AniList in the background; airing ones are re-checked every two weeks.</li>
+</ol>
+<div class="note good" role="note">
+<strong>Your files stay yours</strong>
+<p>By default the share is only ever read. The rename tools are off until you enable them, rename only what you tick, and never overwrite or delete. Nothing leaves your network except the update check, the optional ffmpeg download and the episode-count lookups (series titles only, and they can be turned off).</p>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="screens">
+  <div class="in">
+    <span class="tag">Screenshots</span>
+    <h2>A look around</h2>
+    <div class="gallery">
+<figure><a href="images/anime.png"><img src="images/anime.png" alt="Series list" loading="lazy"></a><figcaption><strong>Series list</strong>: seasons, episodes, runtime, size, resolutions, languages and captions per series.</figcaption></figure>
+<figure><a href="images/episodes.png"><img src="images/episodes.png" alt="Episode detail" loading="lazy"></a><figcaption><strong>Episode detail</strong>: every probed field per file.</figcaption></figure>
+<figure><a href="images/ratings.png"><img src="images/ratings.png" alt="Ratings" loading="lazy"></a><figcaption><strong>Ratings</strong>: online averages beside your own stars and notes.</figcaption></figure>
+<figure><a href="images/quality.png"><img src="images/quality.png" alt="Quality report" loading="lazy"></a><figcaption><strong>Quality</strong>: mixed resolutions, low bitrate, missing audio, short files.</figcaption></figure>
+<figure><a href="images/changes.png"><img src="images/changes.png" alt="Change log" loading="lazy"></a><figcaption><strong>Change log</strong>: totals, a 30-day chart and the full list.</figcaption></figure>
+<figure><a href="images/problems.png"><img src="images/problems.png" alt="Problems" loading="lazy"></a><figcaption><strong>Problems</strong>: everything the scanner couldn't place, each with a <em>Fix…</em> button.</figcaption></figure>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install</h2>
+    <div class="grid g2">
+<div>
+<h3>Windows desktop app</h3>
+<ol class="steps">
+  <li>Download <code>medialedger-&lt;version&gt;-setup.exe</code> from the <a href="https://github.com/AxialForge/medialedger/releases/latest">latest release</a>.</li>
+  <li>Run it. It's a one-click, per-user install with no admin prompt. The build isn't code-signed, so SmartScreen shows <em>More info → Run anyway</em> the first time.</li>
+  <li>Point <strong>Settings → Library roots</strong> at your shares (UNC paths such as <code>\\nas\Media\TV</code> work) and press <strong>Scan now</strong>.</li>
+</ol>
+<p>If ffprobe isn't installed, MediaLedger downloads a static ffmpeg build into its own data folder on first launch.</p>
+</div>
+<div>
+<h3>Raspberry Pi web server</h3>
+<p>The same app as a password-protected website for your LAN, on a Pi 4 or any Linux box with Node 22.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/AxialForge/medialedger/main/server/install.sh -o install.sh
+sudo bash install.sh</code></pre>
+<p>It installs Node and ffmpeg, downloads the verified server package, mounts your share, creates a hardened service on port 8080 and asks for a web password. Then open <code>http://medialedger.local:8080</code>.</p>
+<p>Security: scrypt password, LAN-only by default, lockout, optional two-factor codes and an audit log. Full guide: <a href="https://github.com/AxialForge/medialedger/blob/main/docs/RASPBERRY-PI.md">MediaLedger on a Raspberry Pi</a>.</p>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions</h2>
+    <details><summary>Does it need Plex?</summary><p>No. It reads the files directly.</p></details>
+<details><summary>Will it change my files?</summary><p>Not unless you turn on a rename tool and tick files. Everything else it learns goes into its own database.</p></details>
+<details><summary>Where do the expected episode counts come from?</summary><p>TVmaze for TV and AniList for anime. Both are free and need no account. AniList's split seasons are merged, and <em>Match…</em> can switch a series to TVmaze.</p></details>
+<details><summary>What happens to my data on update or reinstall?</summary><p>Nothing. The database and settings live in your user profile, and schema upgrades take a backup first.</p></details>
+<details><summary>The NAS was off during a scheduled scan. Is everything marked missing?</summary><p>No. An unreachable folder is logged and skipped.</p></details>
+<details><summary>Can the PC and the Pi share data?</summary><p>Yes. The database format is identical, and the Windows app can also act as a client of a Pi server.</p></details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/medialedger/issues">GitHub</a>.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>MediaLedger · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/medialedger">Source code</a>
+    <a href="https://github.com/AxialForge/medialedger/raw/main/docs/MediaLedger-User-Manual.pdf">User manual (PDF)</a>
+    <a href="https://github.com/AxialForge/medialedger/blob/main/docs/RASPBERRY-PI.md">Pi guide</a>
+    <a href="https://github.com/AxialForge/medialedger/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/medialedger/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
