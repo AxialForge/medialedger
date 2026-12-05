@@ -1,25 +1,12 @@
-<p align="center">
-  <img src="build/icon.png" width="96" alt="MediaLedger icon">
-</p>
+# MediaLedger
 
-<h1 align="center">MediaLedger</h1>
+<img src="docs/images/icon.png" width="96" align="right" alt="MediaLedger icon">
 
-<p align="center">
-  A local Windows desktop ledger for your Plex media share.<br>
-  Knows every TV episode, anime episode and movie file on the NAS, what each one is made of, and what changed since last time.
-</p>
+MediaLedger is **a local Windows desktop ledger for your Plex media share**. It knows every TV episode, anime episode and movie file on the NAS, what each one is made of, and what changed since last time.
 
-<p align="center">
-  <a href="https://github.com/AxialForge/medialedger/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AxialForge/medialedger?display_name=tag&sort=semver"></a>
-  <a href="https://github.com/AxialForge/medialedger/actions/workflows/release.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/AxialForge/medialedger/release.yml?label=build"></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4">
-  <img alt="Electron" src="https://img.shields.io/badge/Electron-38-47848f">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
-</p>
+**[Website](https://axialforge.github.io/medialedger/)** · **[Download the latest version](https://github.com/AxialForge/medialedger/releases/latest)** · [Releases](https://github.com/AxialForge/medialedger/releases) · [User manual](docs/MediaLedger-User-Manual.pdf)
 
-![Dashboard](docs/screenshots/dashboard.png)
-
----
+![Dashboard](docs/images/dashboard.png)
 
 ## Why
 
